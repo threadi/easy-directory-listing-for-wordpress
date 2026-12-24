@@ -157,6 +157,9 @@ class Init {
 		// initialize the taxonomy.
 		Taxonomy::get_instance()->init();
 
+		// initialize the DataView for the saved entries.
+		Sources_DataView::get_instance()->init();
+
 		// initialize the supported listing.
 		Directory_Listings::get_instance()->init();
 
@@ -205,6 +208,28 @@ class Init {
 	}
 
 	/**
+	 * Return the path of this package in the project, which uses it.
+	 *
+	 * @since 4.6.0 Available since 4.6.0.
+	 *
+	 * @return string
+	 */
+	public function get_package_path(): string {
+		return $this->get_path() . 'vendor/threadi/easy-directory-listing-for-wordpress/';
+	}
+
+	/**
+	 * Return the URL of this package in the project, which uses it.
+	 *
+	 * @since 4.6.0 Available since 4.6.0.
+	 *
+	 * @return string
+	 */
+	public function get_package_url(): string {
+		return $this->get_url() . 'vendor/threadi/easy-directory-listing-for-wordpress/';
+	}
+
+	/**
 	 * Add the directory listing script.
 	 *
 	 * @param string $hook The used hook.
@@ -218,8 +243,8 @@ class Init {
 		}
 
 		// define paths: adjust if necessary.
-		$path = $this->get_path() . 'vendor/threadi/easy-directory-listing-for-wordpress/';
-		$url  = $this->get_url() . 'vendor/threadi/easy-directory-listing-for-wordpress/';
+		$path = $this->get_package_path();
+		$url  = $this->get_package_url();
 
 		// bail if path does not exist.
 		if ( ! file_exists( $path ) ) {
@@ -431,8 +456,23 @@ class Init {
 					'back_to_items' => 'Back to Directory Credentials',
 				),
 				'messages'        => array(
-					'updated' => 'Directory Credential updated.',
-					'deleted' => 'Directory Credential deleted.',
+					'updated'          => 'Directory Credential updated.',
+					'deleted'          => 'Directory Credential deleted.',
+					'deleted_multiple' => 'Directory Credentials deleted.',
+				),
+				'dataview'        => array(
+					'cancel'         => 'Cancel',
+					'delete'         => 'Delete',
+					'delete_one'     => 'Do you really want to delete “%s” with its saved access data?',
+					'delete_several' => 'Do you really want to delete %d entries with their saved access data?',
+					'delete_title'   => 'Delete entry',
+					'error'          => 'Error',
+					'logo'           => 'Logo',
+					'name'           => 'Name',
+					'not_saved'      => 'The change could not be saved. Please reload the page and try again.',
+					'ok'             => 'OK',
+					'request_failed' => 'The request failed. Please reload the page and try again.',
+					'search'         => 'Search entries',
 				),
 				'type'            => 'Type',
 				'connect'         => 'Connect',

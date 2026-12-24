@@ -86,7 +86,8 @@ class Rest {
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'get_directory' ),
 				'permission_callback' => function () {
-					return current_user_can( Init::get_instance()->get_capability() );
+					// use the capability to manage the saved entries. The permission for the listing object is checked in the callback.
+					return current_user_can( Init::get_instance()->get_capabilities()['manage_terms'] );
 				},
 			)
 		);
@@ -179,8 +180,9 @@ class Rest {
 			return array( 'errors' => $this->get_errors_for_response( $listing_base_object->get_errors() ) );
 		}
 
-		// save the directory as directory archive if this is enabled and allowed for the actual configuration.
-		if ( ! empty( $params['saveCredentials'] ) && $listing_base_object->is_archive_allowed() ) {
+		// save the directory as directory archive if this is enabled and allowed for the actual configuration. Do not save the
+		// credentials of an already saved entry again, as this could be the entry of another user.
+		if ( 0 === $term_id && ! empty( $params['saveCredentials'] ) && $listing_base_object->is_archive_allowed() ) {
 			Taxonomy::get_instance()->add( $listing_base_object->get_name(), $directory, $fields );
 		}
 

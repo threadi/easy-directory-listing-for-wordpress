@@ -1,0 +1,153 @@
+@import "@wordpress/dataviews/build-style/style.css";
+
+.edlfw-sources-list {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	margin-top: 12px;
+}
+
+/* the logos */
+.edlfw-sources-media {
+	--edlfw-icon-size: 24px;
+	align-items: center;
+	display: flex;
+	height: 100%;
+	justify-content: center;
+	min-height: 32px;
+	width: 100%;
+}
+
+.edlfw-sources-list a:has(> .edlfw-sources-media),
+.edlfw-sources-media > span::before {
+	text-decoration: none;
+}
+
+/* long URLs use up to two lines, the whole text is shown on hover */
+.edlfw-sources-name {
+	display: -webkit-box;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	white-space: normal;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.edlfw-sources-list .dataviews-view-table {
+	.dataviews-title-field {
+		min-width: 220px;
+		white-space: normal;
+	}
+
+	td {
+		vertical-align: top;
+	}
+}
+
+/* do not cut the focus ring of the buttons */
+.edlfw-sources-list .dataviews-view-grid .dataviews-view-grid__fields .dataviews-view-grid__field .dataviews-view-grid__field-value:has(button, .components-button),
+.edlfw-sources-list .dataviews-view-table .dataviews-view-table__cell-content-wrapper:has(button, .components-button) {
+	overflow: visible;
+}
+
+/* the options of synchronization and export */
+.edlfw-sources-options {
+	min-width: 150px;
+	white-space: normal;
+}
+
+.edlfw-sources-value {
+	margin-left: 4px;
+	min-width: 26px;
+}
+
+.edlfw-sources-info {
+	color: #646970;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 12px;
+	margin-top: 2px;
+
+	> * + *::before {
+		color: #646970;
+		content: "·";
+		display: inline-block;
+		margin: 0 6px;
+		text-decoration: none;
+	}
+}
+
+.edlfw-sources-warning {
+	color: #8a2424;
+	display: flex;
+	font-size: 12px;
+	gap: 4px;
+	margin-top: 4px;
+	max-width: 260px;
+
+	svg {
+		fill: currentcolor;
+		flex: 0 0 18px;
+		height: 18px;
+	}
+}
+
+.edlfw-sources-list .edlfw-sources-state.components-button {
+	color: #646970;
+	font-size: 13px;
+	font-weight: 400;
+	margin-left: -12px;
+
+	&:hover {
+		color: var(--wp-admin-theme-color);
+	}
+}
+
+/* cards: one frame around the logo and the options, a small logo instead of a large preview */
+.edlfw-sources-list .dataviews-view-grid {
+	.dataviews-view-grid__row {
+		gap: 16px;
+	}
+
+	.dataviews-view-grid__card {
+		background: #fff;
+		border: 1px solid #dcdcde;
+		box-sizing: border-box;
+		padding: 12px 16px;
+		position: relative;
+	}
+
+	.dataviews-view-grid__media {
+		aspect-ratio: auto;
+		background: none;
+		height: 40px;
+		width: 100%;
+
+		&::after {
+			display: none;
+		}
+	}
+
+	.edlfw-sources-media {
+		--edlfw-icon-size: 32px;
+		justify-content: flex-start;
+	}
+
+	/* the actions are always visible, as there is no hover on touch screens */
+	.dataviews-view-grid__media-actions {
+		opacity: 1;
+		right: 8px;
+		top: 12px;
+	}
+
+	.dataviews-selection-checkbox {
+		left: auto;
+		right: 52px;
+		top: 20px;
+	}
+
+	.dataviews-title-field {
+		font-weight: 600;
+		white-space: normal;
+	}
+}
