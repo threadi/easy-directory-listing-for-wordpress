@@ -445,6 +445,9 @@ class Taxonomy {
 		// delete all taxonomy-entries.
 		$wpdb->delete( $wpdb->term_taxonomy, array( 'taxonomy' => $this->get_name() ), array( '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
+		// delete the settings of the users for the list of the entries.
+		Sources_DataView::get_instance()->uninstall();
+
 		// cleanup options.
 		delete_option( $this->get_name() . '_children' );
 		delete_option( Directory_Listings::get_instance()->get_cleanup_option_name() );
@@ -464,6 +467,7 @@ class Taxonomy {
 		$messages[ $this->get_name() ] = array(
 			2 => $translations['deleted'],
 			3 => $translations['updated'],
+			6 => $translations['deleted_multiple'],
 		);
 
 		// return resulting list.

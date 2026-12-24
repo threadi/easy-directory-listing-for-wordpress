@@ -2,9 +2,20 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added DataView for the list of the saved entries with search, sorting, filters and a choice between table and grid. It requires WordPress 7.0 or newer, older versions show the table as before. The settings of the view are saved for each user
+- Added filters "<prefix>_directory_listing_dataview_columns" and "<prefix>_directory_listing_dataview_item" to describe the contents of the DataView (switches, buttons, links and hints). Without them, all columns and actions from the existing filters of the table are shown there, too
+- Added filters "<prefix>_directory_listing_use_dataview" (to use the classic table) and "<prefix>_directory_listing_dataview_scope" and action "<prefix>_directory_listing_dataview_scripts"
+- Added `Init::get_package_path()` and `Init::get_package_url()`
+
 ### Changed
 
 - The hourly cleanup of the preview files saves its time in an autoloaded option instead of a transient, so it needs no own database query in each request in the backend
+
+### Fixed
+
+- Fixed missing message after deleting several entries at once
 
 ## [4.5.0] - 17.11.2026
 
