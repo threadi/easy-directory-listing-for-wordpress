@@ -248,7 +248,7 @@ class Local extends Directory_Listing_Base {
 
 			// get size and modification time from the directory list (no further file system requests necessary).
 			$filesize = (int) $file['size'];
-			$mtime    = (int) $file['lastmodunix'];
+			$mtime    = (int) ( $file['lastmodunix'] ?? 0 );
 
 			// define the thumb.
 			$thumbnail = '';
@@ -262,7 +262,7 @@ class Local extends Directory_Listing_Base {
 			$entry['file']          = $path;
 			$entry['filesize']      = $filesize;
 			$entry['mime-type']     = $mime_type;
-			$entry['last-modified'] = Helper::get_format_date_time( gmdate( 'Y-m-d H:i:s', $mtime ) );
+			$entry['last-modified'] = $mtime > 0 ? Helper::get_format_date_time( gmdate( 'Y-m-d H:i:s', $mtime ) ) : '';
 			$entry['icon']          = '<span class="dashicons dashicons-media-default" data-type="' . esc_attr( $mime_type ) . '"></span>';
 			$entry['preview']       = $thumbnail;
 

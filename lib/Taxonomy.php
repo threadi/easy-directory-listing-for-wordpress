@@ -26,7 +26,7 @@ class Taxonomy {
 	/**
 	 * The name.
 	 *
-	 * @var string
+	 * @var lowercase-string&non-falsy-string
 	 */
 	private string $name = 'edlfw_archive';
 
@@ -83,7 +83,7 @@ class Taxonomy {
 	/**
 	 * Return the name of our taxonomy.
 	 *
-	 * @return string
+	 * @return lowercase-string&non-falsy-string
 	 */
 	public function get_name(): string {
 		return $this->name;

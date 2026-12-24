@@ -16,6 +16,9 @@
 ### Fixed
 
 - Fixed missing message after deleting several entries at once
+- Fixed wrong date (01.01.1970) for local files, whose modification time could not be read
+- Fixed loading of directories for users, who are allowed to manage the saved entries, but do not have the general capability
+- Fixed possible copy of the credentials of a saved entry, if it is used in the directory listing with the option to save them
 
 ## [4.5.0] - 17.11.2026
 
