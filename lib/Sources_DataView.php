@@ -302,14 +302,17 @@ class Sources_DataView {
 		 * Each entry of "cells" contains "html" (shown, if nothing else is set) and "value" (used to sort and to filter).
 		 * It could be described with these entries instead:
 		 * - "toggle": a switch with "checked", "disabled", "label" and "request" (the AJAX request, which saves it)
+		 * - "state": a state with "label" and "dialog" or "request" (an AJAX request, which returns a dialog), e.g. to change it
 		 * - "buttons": list of buttons with "label", "icon" and "dialog" or "request" (an AJAX request, which returns a dialog)
 		 * - "links": list of links with "label", "url", "dialog" and "target" or as HTML code
-		 * - "text": a short information (with "text_if_on" only shown, if the switch is on)
+		 * - "text": a short information (with "text_if_on" only shown, if the switch or the state is on)
 		 * - "warning": the reason, why something is not usable at the moment
 		 * - "hint": a state with "label" and "dialog", which explains it
 		 *
 		 * "actions" contains the actions as list with "label", "url", "dialog", "target" and "destructive". Instead of
-		 * "url", "dialog" and "target" an action could contain "html" with the HTML code of its link.
+		 * "url", "dialog" and "target" an action could contain "request" or "html" with the HTML code of its link. Optional
+		 * are "position" (a number to sort the actions, 50 by default), "primary" (true to show it directly in the row) and
+		 * "disabled" (true if it could not be used for this entry).
 		 *
 		 * @since 4.6.0 Available since 4.6.0.
 		 * @param array<string,mixed> $item The data.

@@ -99,7 +99,7 @@ const Cell = ( { item, id, onToggle } ) => {
 	if ( ! cell ) {
 		return null;
 	}
-	const { toggle, buttons = [], links = [], hint, warning } = cell;
+	const { toggle, state, buttons = [], links = [], hint, warning } = cell;
 
 	// the reason, why something is not available. There could still be links, e.g. to files from earlier.
 	if ( hint ) {
@@ -122,7 +122,7 @@ const Cell = ( { item, id, onToggle } ) => {
 	}
 
 	// a link as button.
-	if ( ! toggle && links.length ) {
+	if ( ! toggle && ! state && links.length ) {
 		return links.map( ( link, index ) => (
 			<Button key={ index } variant="secondary" size="compact" href={ link.url } aria-label={ `${ link.label }: ${ item.name }` }>
 				{ link.label }
@@ -131,19 +131,28 @@ const Cell = ( { item, id, onToggle } ) => {
 	}
 
 	// anything else is shown as in the classic table.
-	if ( ! toggle ) {
+	if ( ! toggle && ! state ) {
 		return <HtmlCell html={ cell.html } />;
 	}
 
-	// a switch with its options.
-	const text = ! cell.text_if_on || toggle.checked ? cell.text : '';
+	// a switch or a state, which opens its settings, with its options.
+	const text = ! cell.text_if_on || ( toggle ? toggle.checked : 'on' === cell.value ) ? cell.text : '';
 	return (
 		<div className="edlfw-sources-options">
 			<HStack spacing={ 1 } justify="flex-start" expanded={ false }>
-				<FormToggle checked={ toggle.checked } disabled={ toggle.disabled || toggle.busy } onChange={ () => onToggle( item, id ) } aria-label={ `${ columns[ id ].label }: ${ item.name }` } />
-				<span className="edlfw-sources-value" aria-hidden="true">
-					{ toggle.checked ? toggle.on : toggle.off }
-				</span>
+				{ toggle && (
+					<>
+						<FormToggle checked={ toggle.checked } disabled={ toggle.disabled || toggle.busy } onChange={ () => onToggle( item, id ) } aria-label={ `${ columns[ id ].label }: ${ item.name }` } />
+						<span className="edlfw-sources-value" aria-hidden="true">
+							{ toggle.checked ? toggle.on : toggle.off }
+						</span>
+					</>
+				) }
+				{ state && (
+					<Button className="edlfw-sources-link" variant="link" onClick={ () => run( state ) } aria-label={ `${ columns[ id ].label }: ${ state.label } (${ item.name })` }>
+						{ state.label }
+					</Button>
+				) }
 				{ buttons.map( ( button, index ) => (
 					<Button key={ index } size="small" icon={ ICONS[ button.icon ] } label={ button.label } onClick={ () => run( button ) } />
 				) ) }
@@ -206,17 +215,31 @@ const DeleteDialog = ( { items, closeModal } ) => {
 	);
 };
 
+/** Return the position of an action: all without own position are in the middle, the deletion of the entry is the last one. */
+const getPosition = ( id ) => ( 'delete' === id ? Infinity : allItems.find( ( item ) => item.actions[ id ] ).actions[ id ].position ?? 50 );
+
 /** The actions of all entries: each entry shows only its own. */
-const ACTION_IDS = [ ...new Set( allItems.flatMap( ( item ) => Object.keys( item.actions ) ) ) ].sort( ( a, b ) => ( 'delete' === a ) - ( 'delete' === b ) );
-const ACTIONS = ACTION_IDS.map( ( id ) => ( {
-	id,
-	label: ( items ) => items?.[ 0 ]?.actions[ id ]?.label || allItems.find( ( item ) => item.actions[ id ] ).actions[ id ].label,
-	isEligible: ( item ) => !! item.actions[ id ],
-	isDestructive: 'delete' === id || allItems.some( ( item ) => item.actions[ id ]?.destructive ),
-	...( 'delete' === id
-		? { supportsBulk: true, RenderModal: DeleteDialog, modalHeader: texts.delete_title }
-		: { callback: ( [ item ] ) => run( item.actions[ id ] ) } ),
-} ) );
+const ACTION_IDS = [ ...new Set( allItems.flatMap( ( item ) => Object.keys( item.actions ) ) ) ].sort( ( a, b ) => {
+	const [ first, second ] = [ getPosition( a ), getPosition( b ) ];
+	return first === second ? 0 : first - second;
+} );
+
+/** DataViews knows disabled actions only for all entries. So there is a second one for the entries, which could not use it. */
+const ACTIONS = ACTION_IDS.flatMap( ( id ) =>
+	[ false, true ]
+		.filter( ( disabled ) => allItems.some( ( item ) => item.actions[ id ] && disabled === !! item.actions[ id ].disabled ) )
+		.map( ( disabled ) => ( {
+			id: disabled ? `${ id }-disabled` : id,
+			label: ( items ) => ( items?.[ 0 ]?.actions[ id ] || allItems.find( ( item ) => item.actions[ id ] ).actions[ id ] ).label,
+			isPrimary: allItems.some( ( item ) => item.actions[ id ]?.primary ),
+			isEligible: ( item ) => !! item.actions[ id ] && disabled === !! item.actions[ id ].disabled,
+			isDestructive: 'delete' === id || allItems.some( ( item ) => item.actions[ id ]?.destructive ),
+			disabled,
+			...( 'delete' === id
+				? { supportsBulk: true, RenderModal: DeleteDialog, modalHeader: texts.delete_title }
+				: { callback: ( [ item ] ) => run( item.actions[ id ] ) } ),
+		} ) )
+);
 
 const App = () => {
 	const [ items, setItems ] = useState( allItems );
