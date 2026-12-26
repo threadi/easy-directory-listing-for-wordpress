@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.6.1] - 26.12.2026
+
+### Added
+
+- Added "state" for the columns of the DataView: a state as link, which opens a dialog, e.g. with its settings
+- Added "position", "primary" and "disabled" for the actions of the DataView to sort them, to show them directly in the row and to show that they could not be used for an entry
+
 ## [4.6.0] - 24.12.2026
 
 ### Added

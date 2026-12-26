@@ -44,6 +44,11 @@
 	}
 }
 
+/* the primary actions are always visible, as a disabled one is a hint, too */
+.edlfw-sources-list .dataviews-view-table tr .dataviews-item-actions .components-button:not(.dataviews-all-actions-button) {
+	opacity: 1;
+}
+
 /* do not cut the focus ring of the buttons */
 .edlfw-sources-list .dataviews-view-grid .dataviews-view-grid__fields .dataviews-view-grid__field .dataviews-view-grid__field-value:has(button, .components-button),
 .edlfw-sources-list .dataviews-view-table .dataviews-view-table__cell-content-wrapper:has(button, .components-button) {
@@ -52,7 +57,7 @@
 
 /* the options of synchronization and export */
 .edlfw-sources-options {
-	min-width: 150px;
+	min-width: 120px;
 	white-space: normal;
 }
 
@@ -90,6 +95,11 @@
 		flex: 0 0 18px;
 		height: 18px;
 	}
+}
+
+.edlfw-sources-list .edlfw-sources-link.components-button {
+	font-size: 13px;
+	min-height: 24px;
 }
 
 .edlfw-sources-list .edlfw-sources-state.components-button {
