@@ -1,5 +1,11 @@
 # Changelog
 
+## [4.6.2] - 26.12.2026
+
+### Changed
+
+- Updated crypt lib to 4.3.0
+
 ## [4.6.1] - 26.12.2026
 
 ### Added
